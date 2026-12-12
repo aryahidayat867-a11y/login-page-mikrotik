@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fallback redirect otomatis setelah 2 detik jika JS mati -->
+    <meta http-equiv="refresh" content="2; url=login.html">
+    <title>Memuat Halaman Login...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .loader-wrapper {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        /* Lingkaran luar berputar */
+        .spinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid rgba(56, 189, 248, 0.15);
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Ikon gembok/login di tengah */
+        .lock-icon {
+            width: 32px;
+            height: 32px;
+            fill: #38bdf8;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .status-text {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        /* Progress bar tipis di bawah teks */
+        .progress-container {
+            width: 180px;
+            height: 4px;
+            background-color: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #38bdf8;
+            border-radius: 999px;
+            animation: loadProgress 1.5s ease-out forwards;
+        }
+
+        .fallback-link {
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .fallback-link a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .fallback-link a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <div class="spinner"></div>
+        <!-- Ikon gembok SVG -->
+        <svg class="lock-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm3 8H9V7c0-1.654 1.346-3 3-3s3 1.346 3 3v3zm-3 4c1.103 0 2 .897 2 2 0 .738-.405 1.376-1 1.723V19h-2v-1.277c-.595-.347-1-.985-1-1.723 0-1.103.897-2 2-2z"/>
+        </svg>
+    </div>
+
+    <div class="status-text">Menyiapkan halaman login...</div>
+
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+
+    <p class="fallback-link">
+        Tidak berpindah otomatis? <a href="login.html">Klik di sini</a>
+    </p>
+
+    <script>
+        setTimeout(function() {
+            window.location.replace("login.html");
+        }, 5000);
+    </script>
+
+</body>
+</html>
